@@ -2,7 +2,6 @@
 <files psalm-version="5.26.1@d747f6500b38ac4f7dfc5edbcae6e4b637d7add0">
   <file src="src/ClientFactory.php">
     <MixedArgumentTypeCoercion>
-      <code><![CDATA[$responseQueue]]></code>
       <code><![CDATA[$scopes]]></code>
       <code><![CDATA[$scopes]]></code>
     </MixedArgumentTypeCoercion>

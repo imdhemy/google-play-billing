@@ -60,6 +60,8 @@ class ClientFactory
 
     /**
      * Creates a client using Auth token middleware.
+     *
+     * @psalm-suppress MixedArgumentTypeCoercion
      */
     public static function createWithMiddleware(AuthTokenMiddleware $middleware): ClientInterface
     {
@@ -77,6 +79,7 @@ class ClientFactory
      * Creates a client that returns the specified response.
      *
      * @psalm-suppress ReferenceConstraintViolation
+     * @psalm-suppress MixedArgumentTypeCoercion
      */
     public static function mock(ResponseInterface $responseMock, array &$transactions = []): ClientInterface
     {
@@ -93,6 +96,7 @@ class ClientFactory
      * @param array|ResponseInterface[]|RequestExceptionInterface[] $responseQueue
      *
      * @psalm-suppress ReferenceConstraintViolation
+     * @psalm-suppress MixedArgumentTypeCoercion
      */
     public static function mockQueue(array $responseQueue, array &$transactions = []): ClientInterface
     {
@@ -107,6 +111,7 @@ class ClientFactory
      * Creates a client that returns the specified request exception.
      *
      * @psalm-suppress ReferenceConstraintViolation
+     * @psalm-suppress MixedArgumentTypeCoercion
      */
     public static function mockError(RequestExceptionInterface $error, array &$transactions = []): ClientInterface
     {
