@@ -39,17 +39,11 @@ composer install
 
 ### Publishing AI Helpers
 
-Inside the development container, run:
+Run the publisher through the development container:
 
 ```sh
-composer ai:publish -- <agent>
+make publish
 ```
-
-Replace `<agent>` with a directory name from [`ai/adapters/`](ai/adapters/).
-The argument is required; there is no default adapter.
-
-Publishing overwrites the selected adapter's generated entry points and skills.
-Generated output is ignored by Git. Edit the canonical files under `ai/`, then republish.
 
 ### Running Code Quality Tools
 

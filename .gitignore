@@ -5,5 +5,9 @@
 .php-cs-fixer.cache
 build/
 .phpunit.cache/
+
+# Generated AI guidance
+/.agents/
+/.claude/
 /AGENTS.md
-/.agents/skills/
+/CLAUDE.md
