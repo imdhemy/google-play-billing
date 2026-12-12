@@ -9,5 +9,3 @@ build/
 # Generated AI guidance
 /.agents/
 /.claude/
-/AGENTS.md
-/CLAUDE.md
