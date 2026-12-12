@@ -28,6 +28,5 @@ Canonical skill sources live in `<runtime>/skills/`.
 ## Maintaining guidance
 
 Edit guidance under the tracked `<root>/ai` directory, never its generated copies.
-`composer install` publishes the agent layouts declared in `<root>/ai/publish.yaml`.
 Run `make publish` after changing guidance when you need to refresh them through the supported Docker runtime.
 The publisher owns and replaces its mapped runtime directories.
