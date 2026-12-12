@@ -77,7 +77,7 @@ class ClientFactoryTest extends TestCase
         $error = new RequestException(
             $message,
             new Request('GET', '/admin'),
-            new Response(403, [], 'Forbidden')
+            403
         );
         $client = ClientFactory::mockError($error);
 
@@ -128,7 +128,7 @@ class ClientFactoryTest extends TestCase
         $request = new Request('GET', '/admin');
         $response = new Response(403, [], 'Forbidden');
 
-        $error = new RequestException('Something went wrong', $request, $response);
+        $error = new RequestException('Something went wrong', $request, $response->getStatusCode());
         $client = ClientFactory::mockError($error, $transactions);
 
         try {

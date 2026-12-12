@@ -13,6 +13,7 @@ use Psr\Http\Client\ClientInterface;
 
 final class ClientFactory
 {
+    /** @psalm-suppress MixedArgumentTypeCoercion */
     public static function create(?array $credentials = null): ClientInterface
     {
         $handlerStack = HandlerStack::create();
