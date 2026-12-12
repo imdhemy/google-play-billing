@@ -13,6 +13,11 @@ use Psr\Http\Client\ClientInterface;
 
 final class ClientFactory
 {
+    /**
+     * Creates an authenticated Google Play HTTP client.
+     *
+     * @psalm-suppress MixedArgumentTypeCoercion
+     */
     public static function create(?array $credentials = null): ClientInterface
     {
         $handlerStack = HandlerStack::create();
