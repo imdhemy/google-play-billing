@@ -45,6 +45,36 @@ $lastEventTime = json_decode($response->body, true)['lastEventTime'] ?? null; //
 If Google Play answers with an unsuccessful status, for example for an unknown order ID, `execute()` throws
 `Imdhemy\GooglePlay\Exception\UnexpectedResponseException`.
 
+## Get several orders
+
+Use `BatchGetOrders` to read up to 1,000 orders in one request. See
+[orders.batchget](https://developers.google.com/android-publisher/api-ref/rest/v3/orders/batchget).
+
+```php
+use Imdhemy\GooglePlay\Infrastructure\Http\ClientFactory;
+use Imdhemy\GooglePlay\Infrastructure\Transformer\Normalizer;
+use Imdhemy\GooglePlay\Order\BatchGet\BatchGetOrders;
+use Imdhemy\GooglePlay\Order\BatchGet\BatchGetOrdersRequest;
+
+$batchGetOrders = new BatchGetOrders(ClientFactory::create(), Normalizer::create());
+
+$orders = $batchGetOrders->execute(new BatchGetOrdersRequest(
+    packageName: 'com.example.app',
+    orderIds: ['GPA.1234-5678-9012-34567', 'GPA.2345-6789-0123-45678'],
+))->orders;
+
+foreach ($orders as $order) {
+    $state = $order->state; // OrderState
+}
+```
+
+Each item in `orders` is the same `Imdhemy\GooglePlay\Order\Model\Order` that `GetOrder` returns, and the response keeps
+Google's unmodified JSON in `body` as well. Pass between 1 and 1,000 distinct order IDs. Other lists throw an
+`InvalidArgumentException` before the request is sent.
+
+Google Play fails the whole request if any order ID is not found or belongs to another package, so `execute()` throws
+`Imdhemy\GooglePlay\Exception\UnexpectedResponseException` instead of returning the orders it found.
+
 ## Refund an order
 
 Use `RefundOrder` to refund a user's subscription or in-app purchase order. Orders older than three years cannot be

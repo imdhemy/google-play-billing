@@ -1,0 +1,46 @@
+{
+  "orders": [
+    {
+      "orderId": "GPA.1111-2222-3333-44444",
+      "purchaseToken": "coins-purchase-token",
+      "state": "PROCESSED",
+      "createTime": "2026-02-03T04:05:06Z",
+      "lastEventTime": "2026-02-03T04:05:07.123456789Z",
+      "total": {"currencyCode": "USD", "units": "4", "nanos": 990000000},
+      "orderHistory": {
+        "processedEvent": {
+          "eventTime": "2026-02-03T04:05:07Z"
+        }
+      },
+      "lineItems": [
+        {
+          "productTitle": "Coins",
+          "productId": "coins",
+          "oneTimePurchaseDetails": {
+            "quantity": 2
+          }
+        }
+      ]
+    },
+    {
+      "orderId": "GPA.5555-6666-7777-88888",
+      "purchaseToken": "monthly-purchase-token",
+      "state": "REFUNDED",
+      "createTime": "2026-03-04T05:06:07Z",
+      "orderHistory": {
+        "refundEvent": {
+          "eventTime": "2026-03-05T06:07:08Z",
+          "refundReason": "CHARGEBACK"
+        }
+      },
+      "lineItems": [
+        {
+          "productId": "monthly001",
+          "subscriptionDetails": {
+            "basePlanId": "monthly"
+          }
+        }
+      ]
+    }
+  ]
+}
