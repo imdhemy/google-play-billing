@@ -9,13 +9,15 @@ use InvalidArgumentException;
 use Psr\Http\Message\ResponseInterface;
 
 /**
- * Serves the `orders.get` fixture in `tests/assets/order/order.json`.
+ * Serves the `orders.get` fixture in `tests/assets/order/order.json` and the `orders.batchget` fixture in
+ * `tests/assets/order/batch-get-orders.json`.
  *
  * Every payload method reads from the same decoded fixture, so the full response stays the only source of order data.
  */
 final class OrderProvider
 {
     private const string FIXTURE = __DIR__.'/../assets/order/order.json';
+    private const string BATCH_GET_FIXTURE = __DIR__.'/../assets/order/batch-get-orders.json';
 
     /**
      * @var array<string, mixed>|null
@@ -36,6 +38,23 @@ final class OrderProvider
             status: 200,
             headers: ['Content-Type' => 'application/json'],
             body: $this->orderResponseBody(),
+        );
+    }
+
+    /**
+     * The `orders.batchget` fixture exactly as stored, for tests that check the raw response body.
+     */
+    public function batchGetOrdersResponseBody(): string
+    {
+        return (string)file_get_contents(self::BATCH_GET_FIXTURE);
+    }
+
+    public function batchGetOrdersResponse(): ResponseInterface
+    {
+        return new Response(
+            status: 200,
+            headers: ['Content-Type' => 'application/json'],
+            body: $this->batchGetOrdersResponseBody(),
         );
     }
 
